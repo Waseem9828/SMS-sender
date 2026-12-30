@@ -90,6 +90,7 @@ fun ComposeScreen(
     onSelectAllContacts: () -> Unit,
     onClearSelection: () -> Unit,
     onRequestSmsPermission: () -> Unit,
+    onOpenSmsSettings: () -> Unit,
     onStartSendClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -125,6 +126,84 @@ fun ComposeScreen(
                 selectedCount = selectedRecipients.size,
                 onRequestSmsPermission = onRequestSmsPermission,
             )
+
+            // Actionable SMS permission card when missing or blocked by Restricted Settings / AppOps
+            AnimatedVisibility(visible = !uiState.hasSmsPermission || uiState.smsPermissionAppOpsBlocked) {
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.78f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.35f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sms_permission_banner_card"),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Security,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.size(20.dp),
+                            )
+                            Text(
+                                text = stringResource(R.string.perm_sms_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            )
+                        }
+                        Text(
+                            text = if (uiState.smsPermissionAppOpsBlocked) {
+                                stringResource(R.string.perm_sms_appops_body)
+                            } else {
+                                stringResource(R.string.perm_sms_card_body)
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.9f),
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Button(
+                                onClick = onRequestSmsPermission,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.secondary,
+                                ),
+                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("compose_grant_sms_button"),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.perm_sms_missing),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            OutlinedButton(
+                                onClick = onOpenSmsSettings,
+                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("compose_open_sms_settings_button"),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.perm_sms_settings_button),
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
 
             // Mode switcher: One-by-One vs One-Click Bulk
             ModeSelectorCard(

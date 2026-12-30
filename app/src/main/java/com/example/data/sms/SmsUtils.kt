@@ -162,4 +162,25 @@ object SmsUtils {
             false
         }
     }
+
+    fun openAppSettings(context: Context): Boolean {
+        val intent = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+            data = Uri.fromParts("package", context.packageName, null)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        return try {
+            context.startActivity(intent)
+            true
+        } catch (_: Exception) {
+            val fallback = Intent(android.provider.Settings.ACTION_SETTINGS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            return try {
+                context.startActivity(fallback)
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+    }
 }

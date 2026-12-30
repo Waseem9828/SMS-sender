@@ -69,6 +69,7 @@ import com.example.ui.components.ActiveQueueMiniBanner
 import com.example.ui.components.AddManualRecipientDialog
 import com.example.ui.components.ConfirmSendDialog
 import com.example.ui.components.PasteBulkNumbersDialog
+import com.example.ui.components.SmsPermissionHelpDialog
 import com.example.ui.screens.ComposeScreen
 import com.example.ui.screens.ContactsScreen
 import com.example.ui.screens.DispatchScreen
@@ -140,6 +141,7 @@ fun PulseSmsApp(viewModel: PulseSmsViewModel = viewModel()) {
     val snackbarHostState = remember { SnackbarHostState() }
     var showManualAddDialog by remember { mutableStateOf(false) }
     var showPasteBulkDialog by remember { mutableStateOf(false) }
+    var showSmsHelpDialog by remember { mutableStateOf(false) }
     var sendAfterSmsPermission by remember { mutableStateOf(false) }
 
     val contactsPermissionLauncher = rememberLauncherForActivityResult(
@@ -152,11 +154,15 @@ fun PulseSmsApp(viewModel: PulseSmsViewModel = viewModel()) {
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
         viewModel.onSmsPermissionResult(granted)
-        if (granted && sendAfterSmsPermission) {
-            sendAfterSmsPermission = false
-            viewModel.startSendingCampaign()
+        if (granted) {
+            showSmsHelpDialog = false
+            if (sendAfterSmsPermission) {
+                sendAfterSmsPermission = false
+                viewModel.startSendingCampaign()
+            }
         } else {
             sendAfterSmsPermission = false
+            showSmsHelpDialog = true
         }
     }
 
@@ -270,8 +276,13 @@ fun PulseSmsApp(viewModel: PulseSmsViewModel = viewModel()) {
                                     onSelectAllContacts = { viewModel.selectAllContacts() },
                                     onClearSelection = viewModel::clearSelectedContacts,
                                     onRequestSmsPermission = {
-                                        smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
+                                        if (uiState.smsPermissionAppOpsBlocked) {
+                                            showSmsHelpDialog = true
+                                        } else {
+                                            smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
+                                        }
                                     },
+                                    onOpenSmsSettings = { showSmsHelpDialog = true },
                                     onStartSendClick = { viewModel.requestConfirmSend() },
                                 )
 
@@ -311,6 +322,8 @@ fun PulseSmsApp(viewModel: PulseSmsViewModel = viewModel()) {
                                     onRetryFailed = { campaign ->
                                         if (uiState.hasSmsPermission) {
                                             viewModel.retryFailedFromCampaign(campaign)
+                                        } else if (uiState.smsPermissionAppOpsBlocked) {
+                                            showSmsHelpDialog = true
                                         } else {
                                             smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
                                         }
@@ -362,6 +375,9 @@ fun PulseSmsApp(viewModel: PulseSmsViewModel = viewModel()) {
             onConfirm = {
                 if (uiState.hasSmsPermission) {
                     viewModel.startSendingCampaign()
+                } else if (uiState.smsPermissionAppOpsBlocked) {
+                    viewModel.dismissConfirmDialog()
+                    showSmsHelpDialog = true
                 } else {
                     viewModel.dismissConfirmDialog()
                     sendAfterSmsPermission = true
@@ -384,6 +400,18 @@ fun PulseSmsApp(viewModel: PulseSmsViewModel = viewModel()) {
         PasteBulkNumbersDialog(
             onImport = viewModel::importBulkNumbers,
             onDismiss = { showPasteBulkDialog = false },
+        )
+    }
+
+    if (showSmsHelpDialog) {
+        SmsPermissionHelpDialog(
+            isAppOpsBlocked = uiState.smsPermissionAppOpsBlocked,
+            onOpenAppSettings = viewModel::openAppSettings,
+            onTryPromptAgain = {
+                smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
+            },
+            onOpenDefaultSmsApp = viewModel::openSelectedInDefaultSmsApp,
+            onDismiss = { showSmsHelpDialog = false },
         )
     }
 }

@@ -30,6 +30,17 @@
     <string name="perm_sms_denied_snackbar">SMS permission denied. Grant it in Settings to send automatically.</string>
     <string name="perm_sms_ready">SMS Ready</string>
     <string name="perm_sms_missing">Grant SMS</string>
+    <string name="perm_sms_settings_button">App Settings</string>
+    <string name="perm_sms_help_title">Allow SMS Permission</string>
+    <string name="perm_sms_help_intro">On Android 13+, apps installed outside the Play Store have SMS blocked by \"Restricted settings\" even when Play Protect is off.</string>
+    <string name="perm_sms_help_step_1">1. Tap \"Open App Settings\" below.</string>
+    <string name="perm_sms_help_step_2">2. Tap the ⋮ menu (top-right) and choose \"Allow restricted settings\". Unlock with PIN/fingerprint if asked.</string>
+    <string name="perm_sms_help_step_3">3. Go to Permissions → SMS → Allow.</string>
+    <string name="perm_sms_help_step_4">4. Return to PulseSMS — it will update to SMS Ready automatically.</string>
+    <string name="perm_sms_card_body">Android blocked direct SMS access. Tap Grant SMS, or open App Settings to enable \"Allow restricted settings\" and allow SMS.</string>
+    <string name="perm_sms_appops_body">SMS appears enabled, but your phone\'s security settings (AppOps / MIUI / One UI) are blocking it. Open App Settings → Permissions → SMS to allow.</string>
+    <string name="action_open_app_settings">Open App Settings</string>
+    <string name="action_try_prompt_again">Try Prompt Again</string>
     <string name="no_telephony_warning">This device has no SIM/telephony hardware detected. Messages may fail to send via carrier.</string>
 
     <!-- Compose Screen -->

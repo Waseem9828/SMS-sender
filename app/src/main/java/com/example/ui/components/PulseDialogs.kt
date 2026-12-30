@@ -410,3 +410,117 @@ fun TemplateEditorDialog(
         },
     )
 }
+
+@Composable
+fun SmsPermissionHelpDialog(
+    isAppOpsBlocked: Boolean,
+    onOpenAppSettings: () -> Unit,
+    onTryPromptAgain: () -> Unit,
+    onOpenDefaultSmsApp: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = {
+            Icon(
+                imageVector = Icons.Rounded.WarningAmber,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.size(28.dp),
+            )
+        },
+        title = {
+            Text(
+                text = stringResource(R.string.perm_sms_help_title),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = if (isAppOpsBlocked) {
+                        stringResource(R.string.perm_sms_appops_body)
+                    } else {
+                        stringResource(R.string.perm_sms_help_intro)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.perm_sms_help_step_1),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = stringResource(R.string.perm_sms_help_step_2),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            text = stringResource(R.string.perm_sms_help_step_3),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            text = stringResource(R.string.perm_sms_help_step_4),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+                OutlinedButton(
+                    onClick = {
+                        onDismiss()
+                        onTryPromptAgain()
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sms_help_try_again_button"),
+                ) {
+                    Text(stringResource(R.string.action_try_prompt_again))
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    onDismiss()
+                    onOpenAppSettings()
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                ),
+                modifier = Modifier.testTag("sms_help_open_settings_button"),
+            ) {
+                Text(stringResource(R.string.action_open_app_settings))
+            }
+        },
+        dismissButton = {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(
+                    onClick = {
+                        onDismiss()
+                        onOpenDefaultSmsApp()
+                    },
+                    modifier = Modifier.testTag("sms_help_use_sms_app_button"),
+                ) {
+                    Text("SMS App")
+                }
+                TextButton(onClick = onDismiss) {
+                    Text(stringResource(R.string.action_close))
+                }
+            }
+        },
+    )
+}

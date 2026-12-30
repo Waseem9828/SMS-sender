@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Application
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
+import androidx.core.content.PermissionChecker
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.contacts.ContactsDataSource
@@ -35,6 +36,7 @@ data class PulseSmsUiState(
     val currentTab: MainTab = MainTab.COMPOSE,
     val hasContactsPermission: Boolean = false,
     val hasSmsPermission: Boolean = false,
+    val smsPermissionAppOpsBlocked: Boolean = false,
     val hasTelephonyHardware: Boolean = true,
     val isLoadingContacts: Boolean = false,
     val deviceContacts: List<ContactRecipient> = emptyList(),
@@ -134,16 +136,23 @@ class PulseSmsViewModel(application: Application) : AndroidViewModel(application
             ctx,
             Manifest.permission.READ_CONTACTS,
         ) == PackageManager.PERMISSION_GRANTED
-        val smsGranted = ContextCompat.checkSelfPermission(
+        val runtimeSmsGranted = ContextCompat.checkSelfPermission(
             ctx,
             Manifest.permission.SEND_SMS,
         ) == PackageManager.PERMISSION_GRANTED
+        val smsPermissionCheck = PermissionChecker.checkSelfPermission(
+            ctx,
+            Manifest.permission.SEND_SMS,
+        )
+        val smsAppOpsBlocked = runtimeSmsGranted && smsPermissionCheck == PermissionChecker.PERMISSION_DENIED_APP_OP
+        val smsGranted = runtimeSmsGranted && !smsAppOpsBlocked
 
         val wasContactsGranted = _uiState.value.hasContactsPermission
         _uiState.update {
             it.copy(
                 hasContactsPermission = contactsGranted,
                 hasSmsPermission = smsGranted,
+                smsPermissionAppOpsBlocked = smsAppOpsBlocked,
                 hasTelephonyHardware = dispatchEngine.hasTelephonyHardware(),
             )
         }
@@ -162,9 +171,16 @@ class PulseSmsViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun onSmsPermissionResult(granted: Boolean) {
-        _uiState.update { it.copy(hasSmsPermission = granted) }
+        refreshPermissionStatus()
         if (!granted) {
-            emitSnackbar("SMS permission needed to send messages automatically.")
+            _uiState.update { it.copy(hasSmsPermission = false) }
+        }
+    }
+
+    fun openAppSettings() {
+        val ok = SmsUtils.openAppSettings(getApplication())
+        if (!ok) {
+            emitSnackbar("Open Settings → Apps → PulseSMS → Permissions → SMS.")
         }
     }
 
