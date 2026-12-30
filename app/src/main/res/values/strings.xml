@@ -1,0 +1,108 @@
+<resources>
+    <string name="app_name">PulseSMS</string>
+
+    <!-- Navigation -->
+    <string name="nav_compose">Compose</string>
+    <string name="nav_contacts">Contacts</string>
+    <string name="nav_templates">Templates</string>
+    <string name="nav_history">History</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_close">Close</string>
+    <string name="action_done">Done</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_select_all">Select All</string>
+    <string name="action_retry_failed">Retry Failed</string>
+    <string name="action_grant_access">Grant Access</string>
+    <string name="action_add_manually">Add Manually</string>
+    <string name="action_paste_list">Paste Numbers</string>
+    <string name="action_open_sms_app">Open in SMS App</string>
+
+    <!-- Permissions -->
+    <string name="perm_contacts_title">Access Device Contacts</string>
+    <string name="perm_contacts_body">Allow Contacts permission to pick people directly from your phonebook, or add numbers manually anytime.</string>
+    <string name="perm_contacts_denied">Contacts permission is off. You can still add or paste phone numbers manually.</string>
+    <string name="perm_sms_title">SMS Permission Needed</string>
+    <string name="perm_sms_body">Grant SMS permission to automatically send messages one-by-one or in bulk using your device SIM.</string>
+    <string name="perm_sms_denied_snackbar">SMS permission denied. Grant it in Settings to send automatically.</string>
+    <string name="perm_sms_ready">SMS Ready</string>
+    <string name="perm_sms_missing">Grant SMS</string>
+    <string name="no_telephony_warning">This device has no SIM/telephony hardware detected. Messages may fail to send via carrier.</string>
+
+    <!-- Compose Screen -->
+    <string name="compose_subtitle">One-by-one auto queue or instant bulk SMS</string>
+    <string name="mode_one_by_one">One-by-One</string>
+    <string name="mode_bulk">Bulk (1-Click)</string>
+    <string name="recipients_label">Recipients</string>
+    <string name="recipients_none">No contacts selected yet</string>
+    <string name="recipients_choose">Pick Contacts</string>
+    <string name="message_label">Message</string>
+    <string name="message_hint">Write your SMS message here… Tap {name} to personalize for each contact.</string>
+    <string name="var_name">{name}</string>
+    <string name="var_phone">{phone}</string>
+    <string name="preview_label">Live Preview</string>
+    <string name="delay_label">Interval Between Messages</string>
+    <string name="delay_helper">Spacing messages helps avoid carrier throttling.</string>
+    <string name="bulk_mode_notice">All selected contacts receive the message right away in one click.</string>
+    <string name="dedupe_label">Skip duplicate phone numbers</string>
+    <string name="cta_start_queue">Start Auto Queue (%1$d)</string>
+    <string name="cta_send_bulk">Send Bulk Now (%1$d)</string>
+    <string name="cta_select_recipients">Select Recipients</string>
+    <string name="confirm_send_title_queue">Start One-by-One Queue?</string>
+    <string name="confirm_send_title_bulk">Send Bulk SMS Now?</string>
+    <string name="confirm_send_button">Send %1$d SMS</string>
+    <string name="empty_message_error">Please write a message first.</string>
+    <string name="empty_recipients_error">Select at least one recipient.</string>
+
+    <!-- Contacts Screen -->
+    <string name="contacts_title">Contacts</string>
+    <string name="contacts_search_hint">Search name or number…</string>
+    <string name="contacts_empty_title">No matching contacts</string>
+    <string name="contacts_empty_body">Load your phonebook or add numbers manually using the button below.</string>
+    <string name="manual_add_title">Add Recipient</string>
+    <string name="manual_name_label">Name (optional)</string>
+    <string name="manual_phone_label">Phone Number</string>
+    <string name="manual_phone_error">Enter a valid phone number (at least 5 digits).</string>
+    <string name="paste_list_title">Paste Phone Numbers</string>
+    <string name="paste_list_hint">Paste numbers separated by commas, spaces, or new lines. Optional format: Name, +1234567890</string>
+    <string name="paste_import_button">Add Numbers</string>
+
+    <!-- Templates Screen -->
+    <string name="templates_title">Templates</string>
+    <string name="templates_empty_title">No templates saved</string>
+    <string name="templates_empty_body">Create reusable SMS messages with {name} placeholders for faster sending.</string>
+    <string name="template_new_title">New Template</string>
+    <string name="template_edit_title">Edit Template</string>
+    <string name="template_name_label">Template Title</string>
+    <string name="template_category_label">Category</string>
+    <string name="template_body_label">Message Body</string>
+    <string name="template_use_action">Use in Compose</string>
+
+    <!-- History Screen -->
+    <string name="history_title">History</string>
+    <string name="history_empty_title">No campaigns sent yet</string>
+    <string name="history_empty_body">Your one-by-one queues and bulk sends will appear here with per-recipient delivery status.</string>
+    <string name="stat_sent">Sent</string>
+    <string name="stat_delivered">Delivered</string>
+    <string name="stat_failed">Failed</string>
+    <string name="stat_total">Total</string>
+    <string name="campaign_detail_title">Campaign Log</string>
+    <string name="confirm_clear_history">Delete this campaign log?</string>
+
+    <!-- Dispatch Screen -->
+    <string name="dispatch_title_queue">Auto SMS Queue</string>
+    <string name="dispatch_title_bulk">Bulk SMS Dispatch</string>
+    <string name="dispatch_paused">Paused</string>
+    <string name="dispatch_completed">Completed</string>
+    <string name="dispatch_cancelled">Stopped</string>
+    <string name="dispatch_sending_now">Sending to</string>
+    <string name="dispatch_next_in">Next SMS in %1$ds</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_minimize">Minimize</string>
+    <string name="action_view_log">View History</string>
+</resources>

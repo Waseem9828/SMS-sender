@@ -1,0 +1,6 @@
+{
+  "name": "PulseSMS",
+  "description": "Auto SMS sender for sequential one-by-one queues and one-click bulk messaging to your contacts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
